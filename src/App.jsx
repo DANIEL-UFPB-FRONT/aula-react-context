@@ -1,42 +1,69 @@
-import { useEffect, useState } from 'react';
-import { TimerContext } from './context/TimerContext';
-import Timer from './components/Timer';
-import Title from './components/Title'
+import { useState } from 'react';
+import GuideTutorialApp from './examples/GuideTutorialApp';
+import RobustTutorialApp from './examples/RobustTutorialApp';
 import './App.css';
 
 function App() {
-  const [dateInfo, setDateInfo] = useState({
-    hour: 10,
-    minute: 20,
-    second: 60,
-  });
+  const [view, setView] = useState('menu');
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      const date = new Date();
-      setDateInfo({
-        hour: date.getUTCHours(),
-        minute: date.getMinutes(),
-        second: date.getSeconds(),
-      });
-    }, 1000);
+  if (view === 'guide') {
+    return (
+      <div>
+        <TopNav onBack={() => setView('menu')} title="Modo Guia" />
+        <GuideTutorialApp />
+      </div>
+    );
+  }
 
-    return () => clearInterval(id);
-  }, []);
+  if (view === 'robust') {
+    return (
+      <div>
+        <TopNav onBack={() => setView('menu')} title="Modo App Robusto" />
+        <RobustTutorialApp />
+      </div>
+    );
+  }
 
   return (
-    <>
-      <Title>Official Time</Title>
-      <TimerContext.Provider value={dateInfo}>
-        <hr />
-        <Timer fuseName={'UTC'} fuseStep={0} />
-        <hr />
-        <Timer fuseName={'Brasília'} fuseStep={-3} />
-        <hr />
-        <Timer fuseName={'Moscow'} fuseStep={+3} />
-        <hr />
-      </TimerContext.Provider>
-    </>
+    <main className="home">
+      <h1>Tutorial de useContext</h1>
+      <p>Escolha como deseja conduzir a aula:</p>
+
+      <div className="home-grid">
+        <article className="home-card">
+          <h2>Guia Didatico</h2>
+          <p>
+            Sequencia de exemplos curtos cobrindo useContext, pitfalls e
+            troubleshooting.
+          </p>
+          <button type="button" onClick={() => setView('guide')}>
+            Entrar no guia
+          </button>
+        </article>
+
+        <article className="home-card">
+          <h2>App Robusto</h2>
+          <p>
+            Exemplo com cara de produto, separando providers de tema e
+            autenticacao.
+          </p>
+          <button type="button" onClick={() => setView('robust')}>
+            Entrar no app robusto
+          </button>
+        </article>
+      </div>
+    </main>
+  );
+}
+
+function TopNav({ onBack, title }) {
+  return (
+    <header className="top-nav">
+      <button type="button" onClick={onBack}>
+        Voltar ao menu
+      </button>
+      <strong>{title}</strong>
+    </header>
   );
 }
 
