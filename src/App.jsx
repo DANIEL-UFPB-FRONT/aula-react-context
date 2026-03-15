@@ -18,7 +18,7 @@ function App() {
   if (view === 'robust') {
     return (
       <div>
-        <TopNav onBack={() => setView('menu')} title="Modo App Robusto" />
+        <TopNav onBack={() => setView('menu')} title="Modo Demo" />
         <RobustTutorialApp />
       </div>
     );
@@ -42,13 +42,13 @@ function App() {
         </article>
 
         <article className="home-card">
-          <h2>App Robusto</h2>
+          <h2>Demo</h2>
           <p>
             Exemplo com cara de produto, separando providers de tema e
             autenticacao.
           </p>
           <button type="button" onClick={() => setView('robust')}>
-            Entrar no app robusto
+            Entrar na demo
           </button>
         </article>
       </div>
